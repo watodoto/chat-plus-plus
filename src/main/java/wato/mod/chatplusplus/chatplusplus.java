@@ -33,7 +33,7 @@ import java.util.TreeSet;
 import java.lang.reflect.Field;
 import java.util.Locale;
 
-public class ChatPlusPlusMod extends Mod {
+public class chatplusplus extends Mod {
     private static final int columns = 7;
     private static final float iconCell = 38f;
     private static final float pickerWidth = columns * 42f + 8f;
@@ -55,7 +55,7 @@ public class ChatPlusPlusMod extends Mod {
     private final TreeSet<String> emojiNames = new TreeSet<>();
     private final Vec2 fieldPosition = new Vec2();
 
-    public ChatPlusPlusMod() {
+    public chatplusplus() {
         Events.on(ClientLoadEvent.class, event -> Core.app.post(this::installPicker));
     }
 
