@@ -1,2 +1,1 @@
-# picker-mod
-an emoji picker for mindustry chat (because nobody made one for some reason)
+yeah you dont get a readme sorry bud
