@@ -1,0 +1,10 @@
+displayName: "Chat++"
+name: "chat-plus-plus"
+author: "wato"
+main: "wato.mod.chatplusplus.ChatPlusPlusMod"
+description: "A mod that adds some useful chat features to your game :D\r\n\r\nThis mod is heavily WIP! Be careful of bugs!\r\n\r\nFeatures:\r\nAn emoji picker on the left of the chat bar (Compatible with Foo's client)\r\n\r\nIf there are any bugs, create a GitHub issue!"
+version: "1.0.0"
+minGameVersion: "160.7"
+java: true
+dependencies: []
+hidden: true
