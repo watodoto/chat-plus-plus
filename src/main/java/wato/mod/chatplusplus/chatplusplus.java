@@ -338,7 +338,7 @@ public class chatplusplus extends Mod {
             } catch (NoSuchFieldException e) {
                 type = type.getSuperclass();
             } catch (ReflectiveOperationException | SecurityException e) {
-                warn("Chat++: no chat input field for some reason. @", e.getMessage());
+                Log.warn("Chat++: no chat input field for some reason. @", e.getMessage());
                 return null;
             }
         }
