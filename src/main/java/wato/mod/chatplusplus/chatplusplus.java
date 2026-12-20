@@ -82,20 +82,20 @@ public class chatplusplus extends Mod {
         try {
             installPickerInternal();
         } catch (Throwable failure) {
-            Log.err("Emoji Picker: unexpected failure while installing the chat picker.", failure);
+            Log.err("Chat++: something fucked up and now the emoji picker won't work! uh oh", failure);
         }
     }
 
     private void installPickerInternal() {
         if (Core.scene == null || Core.scene.root == null || Vars.ui == null || Vars.ui.chatfrag == null) {
-            Log.warn("Emoji Picker: UI was not ready during client load; button was not installed.");
+            Log.warn("Chat++: the ui wasn't ready so the button was not added.");
             return;
         }
 
         chat = Vars.ui.chatfrag;
         chatField = findChatField(chat);
         if (chatField == null) {
-            Log.warn("Emoji Picker: could not find the chat input field; button was not installed.");
+            Log.warn("Chat++: somehow you have no chat field. emoji picker was not added.");
             return;
         }
         chatField.addListener(new InputListener() {
@@ -117,7 +117,7 @@ public class chatplusplus extends Mod {
             }
         }
         if (chatPrompt == null) {
-            Log.warn("Emoji Picker: could not find the chat prompt; button was not installed.");
+            Log.warn("Chat++: somehow you have no chat prompt. emoji picker was not added");
             return;
         }
 
@@ -159,7 +159,7 @@ public class chatplusplus extends Mod {
         chat.marginLeft(34f);
         Cell<?> chatFieldCell = chat.getCell(chatField);
         if (chatFieldCell != null) chatFieldCell.padLeft(4f);
-        else Log.warn("Emoji Picker: chat input cell was not found; chat spacing was not adjusted.");
+        else Log.warn("Chat++: your chat spacing is fucked ok thanks");
         if (uploadButton != null && chat.getCell(uploadButton) != null) {
             chat.getCell(uploadButton).padRight(1f);
         }
@@ -279,7 +279,7 @@ public class chatplusplus extends Mod {
                 if (entry.key != null && entry.value != null && !entry.value.isEmpty()) emojiNames.add(entry.key);
             }
         } catch (ReflectiveOperationException | SecurityException e) {
-            Log.warn("Emoji Picker: font aliases unavailable; using Iconc names only. @", e.getMessage());
+            Log.warn("Chat++: sooo you have no font aliases so we're using iconc now ok @", e.getMessage());
         }
 
         searchField = new TextField("", Styles.defaultField);
@@ -338,7 +338,7 @@ public class chatplusplus extends Mod {
             } catch (NoSuchFieldException e) {
                 type = type.getSuperclass();
             } catch (ReflectiveOperationException | SecurityException e) {
-                Log.warn("Emoji Picker: could not access the chat input field. @", e.getMessage());
+                warn("Chat++: no chat input field for some reason. @", e.getMessage());
                 return null;
             }
         }
